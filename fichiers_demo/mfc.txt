@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+
+skinparam backgroundColor #F8F9FF
+
+skinparam rectangle {
+    BackgroundColor #E8F4FD
+    BorderColor #4A90E2
+    FontColor #2C3E50
+    FontSize 14
+    FontStyle bold
+    RoundCorner 20
+}
+
+skinparam actor {
+    BackgroundColor #4A90E2
+    BorderColor #2C5F8A
+    FontColor #2C3E50
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam ArrowColor #7C6EF0
+skinparam ArrowFontColor #444444
+skinparam ArrowFontSize 11
+skinparam ArrowThickness 2
+
+skinparam Padding 20
+skinparam NodeSep 120
+skinparam RankSep 100
+
+rectangle "Bibliothèque" {
+    actor "Bibliothécaire" as BIBLIOTHECAIRE #2E9E6E
+    actor "Système" as SYSTEME #E84057
+}
+
+actor "Adhérent" as ADHERENT #4A90E2
+
+ADHERENT --> BIBLIOTHECAIRE : 1 - Demande d'emprunt
+BIBLIOTHECAIRE --> SYSTEME : 2 - Enregistrement emprunt
+SYSTEME --> ADHERENT : 3 - Confirmation par mail
+SYSTEME --> BIBLIOTHECAIRE : 4 - Alerte quota dépassé
+
+@enduml
